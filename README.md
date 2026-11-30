@@ -82,29 +82,6 @@ python3 -m http.server 4173 --bind 127.0.0.1
 - `index.html?dev=1` — пунктиром обводит все плейсхолдеры.
 - `index.html?ga_debug=1` — пишет аналитические события в консоль.
 
-## Замена плейсхолдеров
-
-Все заменяемые данные помечены `data-placeholder="…"`. Проверить их помогает режим `?dev=1`.
-
-| Ключ | Где находится | Сейчас |
-| --- | --- | --- |
-| `school-name` | шапка, подвал, копирайт | `Bright Bots` / `Bright Bots Academy` |
-| `address-short` | строка под hero | `1234 Innovation Dr, East Austin` |
-| `teacher-1..4-name` / `teacher-1..4-bio` | «Meet our teachers» | Alex Rivera, Priya Nair, Jordan Kim, Sam Ortiz + биографии |
-| `price-trial` | Pricing | `$0` |
-| `price-monthly` | Pricing | `$190` |
-| `price-format` | Pricing | `monthly membership` |
-| `full-address` | Location и подвал | `1234 Innovation Drive, Suite 210, Austin, TX 78701` |
-| `whatsapp-number` / `phone-number` | Contact и подвал | `+1 (512) 555-0147` |
-
-Что ещё нужно поправить вручную:
-
-1. **Номер телефона** — цифры `15125550147` зашиты во всех ссылках `wa.me` и `tel:`. Заменить везде.
-2. **Карта и маршрут** — обновить `src` у `<iframe>` и параметр `destination=` в ссылке Google Maps.
-3. **Фото преподавателей** —svg-аватары заменить реальными фото, сохранив осмысленные `alt`.
-4. **Hero** — при желании заменить иллюстрацию на фото с `alt="Kids building Arduino robots"`.
-5. **SEO и соцсети** — обновить `<title>`, `meta description`, `og:*` и блок JSON-LD в `<head>`; для `og:image` лучше растровое изображение 1200×630.
-
 ## Заявки и аналитика
 
 Отдельной HTML-формы нет: заявка отправляется через ссылку WhatsApp с готовым текстом:
@@ -114,17 +91,6 @@ Hi! I'd like to book a FREE trial robotics class for my child (age ___). What ti
 ```
 
 Одна и та же кнопка «Book a FREE Trial Class» стоит в hero, Pricing и Contact, плюс в шапке, мобильном меню, подвале и плавающей кнопке. Каждая ссылка несёт `data-wa="<location>"`, поэтому аналитика знает, откуда был клик.
-
-Настройка: в начале `assets/js/analytics.js` задать `ga4MeasurementId` (например, `G-ABC123XYZ`) и/или `gtmContainerId` (например, `GTM-XXXXXXX`). Пока ID содержат `XXXX`, теги не загружаются, но события всё равно попадают в `window.dataLayer`.
-
-| Событие | Когда срабатывает | Ключевые параметры |
-| --- | --- | --- |
-| `whatsapp_click` | клик по любой кнопке WhatsApp | `link_location`, `link_text`, `link_url` |
-| `phone_click` | клик по `tel:` | `link_location`, `link_url` |
-| `directions_click` | клик «Get directions» | `link_location`, `link_url` |
-| `scroll_depth` | прокрутка 25 / 50 / 75 / 100 % | `percent_scrolled` |
-
-`whatsapp_click` — основное событие-конверсия. Повторные клики по одной кнопке в течение 600 мс не учитываются.
 
 ## Светлая и тёмная тема
 

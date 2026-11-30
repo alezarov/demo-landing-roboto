@@ -51,11 +51,17 @@ p01/
 
 В папке `screenshots/` лежат снимки готовой страницы:
 
-| Файл | Что показано |
-| --- | --- |
-| [`Screenshot-30-04.png`](screenshots/Screenshot-30-04.png) | начало страницы: шапка, hero и первые блоки |
-| [`Screenshot-30-14.png`](screenshots/Screenshot-30-14.png) | страница в тёмной теме |
-| [`Screenshot-32-33.png`](screenshots/Screenshot-32-33.png) | блок цен (`Pricing`) |
+![Начало страницы](screenshots/Screenshot-30-04.png)
+
+*Начало страницы: шапка, hero и первые блоки.*
+
+![Тёмная тема](screenshots/Screenshot-30-14.png)
+
+*Вид страницы в тёмной теме.*
+
+![Цены](screenshots/Screenshot-32-33.png)
+
+*Блок цен (`Pricing`).*
 
 Скриншоты нужны для быстрой проверки внешнего вида; на сам сайт они не влияют.
 
